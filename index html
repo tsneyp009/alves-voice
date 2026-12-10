@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALVES AI | Living Core</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+:root{--cyan:#00eaff;--blue:#087dff;--bg:#030916;--muted:#7895b5}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at center,#102b4e 0%,#061328 43%,#020610 100%);color:#e8f8ff;font-family:Inter,Arial;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(0,174,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,174,255,.04) 1px,transparent 1px);background-size:38px 38px;pointer-events:none}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 25%,rgba(0,0,0,.5))}
+.app{display:flex;min-height:100vh;position:relative;z-index:1}
+.sidebar{width:220px;flex-shrink:0;padding:25px 16px;background:rgba(2,8,19,.88);border-right:1px solid #123454;display:flex;flex-direction:column;z-index:4}
+.brand{font:800 26px Orbitron;letter-spacing:5px;text-shadow:0 0 20px #008cff}
+.brand small{display:block;font:10px Inter;letter-spacing:3px;color:var(--muted);margin-top:9px}
+.navtitle{font-size:10px;letter-spacing:2px;color:#526d8c;margin:40px 10px 13px}
+.nav a{display:flex;gap:12px;align-items:center;padding:13px 12px;margin:4px 0;color:#91a9c5;text-decoration:none;font-size:12px;border:1px solid transparent;border-radius:7px;cursor:pointer}
+.nav a:hover,.nav a.active{color:white;background:linear-gradient(90deg,rgba(0,145,255,.2),transparent);border-color:rgba(0,174,255,.25);box-shadow:inset 3px 0 var(--cyan)}
+.navicon{color:var(--cyan);width:18px;text-align:center}
+.sidebottom{margin-top:auto;padding:18px 8px 0;border-top:1px solid #123454;font-size:10px;color:#58718e;line-height:1.9;letter-spacing:1px}
+.main{flex:1;min-width:0;padding:22px 28px 35px}
+.topbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #123454;padding-bottom:17px;gap:15px}
+.eyebrow{font:10px Orbitron;letter-spacing:2px;color:#6f91b4}
+.top-title{font:600 15px Orbitron;letter-spacing:1.5px;margin-top:7px}
+.topright{display:flex;gap:20px;align-items:center}
+.clock{font:11px Orbitron;color:#9bb8d5}
+.connection{font-size:10px;color:#e4b35d}
+.connection:before{content:"";display:inline-block;width:6px;height:6px;background:#e4b35d;border-radius:50%;margin-right:7px}
+.stage{max-width:1100px;margin:auto}
+.welcome{text-align:center;margin:23px 0 0}
+.welcome h1{font:500 15px Orbitron;letter-spacing:4px;margin:0}
+.welcome p{font-size:10px;letter-spacing:2px;color:#7897b8;margin-top:9px}
+.command-center{max-width:1000px;margin:18px auto 24px;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto minmax(280px,auto) auto;grid-template-areas:"ag6 ag1 ag2" "ag5 core ag3" "ag4 . ag7";gap:14px;align-items:center;padding:10px 0;isolation:isolate}
+.network{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.network line{stroke:#078ddc;stroke-width:1;opacity:.35;stroke-dasharray:5 8}
+.network circle{fill:var(--cyan);filter:drop-shadow(0 0 5px var(--cyan))}
+.core-wrap{grid-area:core;position:relative;width:300px;height:300px;display:grid;place-items:center;z-index:2;justify-self:center;align-self:center}
+.core-glow{position:absolute;width:230px;height:230px;border-radius:50%;background:#008cff;filter:blur(65px);opacity:.22;transition:opacity .3s,transform .3s}
+.core{width:210px;height:210px;border-radius:50%;position:relative;display:grid;place-items:center;z-index:2;background:radial-gradient(circle at 50% 45%,#174b75 0%,#0b2948 27%,#06172d 58%,#020914 72%);border:1px solid rgba(0,224,255,.8);box-shadow:0 0 22px rgba(0,176,255,.7),0 0 65px rgba(0,120,255,.25),inset 0 0 38px rgba(0,194,255,.22);transition:filter .15s,box-shadow .15s}
+.core:before,.core:after{content:"";position:absolute;border-radius:50%;inset:-13px;border:1px solid rgba(0,210,255,.65);border-left-color:transparent;border-right-color:transparent;animation:spin 12s linear infinite}
+.core:after{inset:-25px;border-color:rgba(0,139,255,.3);border-top-color:transparent;animation-direction:reverse;animation-duration:19s}
+.core-inner{text-align:center;z-index:4;position:relative}
+.logo{font:800 29px Orbitron;letter-spacing:5px;text-shadow:0 0 18px #00cfff,0 0 35px #008cff}
+.core-sub{font:9px Orbitron;letter-spacing:3px;color:#a3eaff;margin-top:8px}
+.core-status{font-size:9px;color:#8baac9;margin-top:14px;letter-spacing:1.5px}
+.ring{position:absolute;inset:-43px;border:1px solid rgba(0,169,255,.16);border-radius:50%;animation:spin 35s linear infinite}
+.ring:before,.ring:after{content:"";position:absolute;width:6px;height:6px;background:#00dfff;border-radius:50%;box-shadow:0 0 12px #00dfff}
+.ring:before{top:12%;left:20%}.ring:after{bottom:13%;right:17%}
+.orbit{position:absolute;inset:-61px;border:1px dashed rgba(0,139,255,.25);border-radius:50%;animation:spin 45s linear infinite reverse}
+.wave-ring{position:absolute;width:210px;height:210px;left:50%;top:50%;margin:-105px 0 0 -105px;border:2px solid rgba(0,225,255,.62);border-radius:50%;opacity:0;pointer-events:none;z-index:1;will-change:transform,opacity}
+.core-wrap.talking .wave-ring{animation:wave 1.8s ease-out infinite}
+.core-wrap.talking .wave-ring:nth-of-type(2){animation-delay:.6s}
+.core-wrap.talking .wave-ring:nth-of-type(3){animation-delay:1.2s}
+.core-wrap.talking .core-glow{animation:talkGlow .7s ease-in-out infinite alternate}
+.core-wrap.talking .core{animation:coreTalk .7s ease-in-out infinite alternate}
+.core-wrap.listening .core{animation:listenPulse 1.1s ease-in-out infinite}
+.core-wrap.working .core{animation:workPulse .6s ease-in-out infinite alternate}
+#visualizer{position:absolute;width:210px;height:210px;left:0;top:0;z-index:3;pointer-events:none;overflow:hidden;border-radius:50%}
+.agent{position:relative;width:100%;min-width:0;padding:13px;border:1px solid rgba(0,165,255,.35);border-radius:8px;background:linear-gradient(145deg,rgba(9,30,56,.95),rgba(3,12,27,.96));box-shadow:0 0 22px rgba(0,100,255,.1);cursor:pointer;transition:.25s;z-index:3}
+.agent:hover{border-color:var(--cyan);box-shadow:0 0 25px rgba(0,185,255,.3)}
+.agent-name{font:600 10px Orbitron;letter-spacing:.7px;color:#d9f7ff}
+.agent-desc{font-size:9px;color:#7898b8;margin-top:7px}
+.agent-state{font-size:8px;letter-spacing:1px;color:#e3b35e;margin-top:9px}
+.agent-state:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#e3b35e;margin-right:7px}
+.ag1{grid-area:ag1}.ag2{grid-area:ag2}.ag3{grid-area:ag3}.ag4{grid-area:ag4}.ag5{grid-area:ag5}.ag6{grid-area:ag6}.ag7{grid-area:ag7}
+.voice-panel{max-width:760px;margin:0 auto 18px;padding:17px;border:1px solid rgba(0,166,255,.3);border-radius:9px;background:rgba(4,15,31,.82);text-align:center}
+.voice-message{font:500 12px Orbitron;letter-spacing:1px;color:#d9f5ff;min-height:20px;overflow-wrap:anywhere}
+.voice-sub{font-size:10px;color:#7795b5;margin-top:8px;min-height:15px;overflow-wrap:anywhere}
+.voice-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px}
+.btn{padding:10px 15px;border:1px solid rgba(0,177,255,.5);border-radius:5px;background:rgba(0,115,220,.13);color:#d9f6ff;font-size:9px;letter-spacing:1px;cursor:pointer;transition:.2s}
+.btn:hover{background:rgba(0,160,255,.27);box-shadow:0 0 15px #006fbd}
+.btn.primary{background:linear-gradient(100deg,#0068bd,#008fca);border-color:#00dfff;color:white}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.command-form{display:flex;max-width:760px;margin:0 auto 20px;gap:8px}
+.command-form input{flex:1;min-width:0;padding:13px 14px;border:1px solid rgba(0,160,255,.3);border-radius:6px;background:rgba(3,13,29,.9);color:white;outline:none;font-size:12px}
+.command-form input:focus{border-color:var(--cyan)}
+.bottom-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}
+.panel{background:rgba(6,17,34,.85);border:1px solid #123454;border-radius:8px;padding:17px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.panel-title{font:10px Orbitron;letter-spacing:1.5px;color:#c5efff}
+.panel-tag{font-size:8px;color:#6684a4;letter-spacing:1px}
+.logline{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid rgba(0,145,255,.1);font-size:10px;color:#91a9c5;line-height:1.5;overflow-wrap:anywhere}
+.logtime{font:9px Orbitron;color:#4d88b7;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.metric{padding:12px;border:1px solid rgba(0,153,255,.15);background:rgba(0,105,180,.07);border-radius:6px}
+.metric b{display:block;font:17px Orbitron;color:#dff7ff}
+.metric span{font-size:8px;color:#718eae;letter-spacing:1px}
+.footer{text-align:center;color:#415d7b;font-size:8px;letter-spacing:2px;margin:22px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wave{0%{transform:scale(.82);opacity:.72}100%{transform:scale(1.34);opacity:0}}
+@keyframes talkGlow{from{opacity:.2;transform:scale(.95)}to{opacity:.65;transform:scale(1.4)}}
+@keyframes coreTalk{from{filter:brightness(1)}to{filter:brightness(1.55)}}
+@keyframes listenPulse{50%{filter:brightness(1.5);box-shadow:0 0 40px var(--cyan)}}
+@keyframes workPulse{to{filter:brightness(1.5)}}
+@media(max-width:850px){.sidebar{width:185px}.main{padding:18px 15px}.agent{padding:10px}.agent-name{font-size:9px}.command-center{gap:10px}.core-wrap{width:260px;height:260px}.core{width:190px;height:190px}.wave-ring{width:190px;height:190px;margin:-95px 0 0 -95px}.logo{font-size:25px}}
+@media(max-width:650px){
+ .app{display:block}.sidebar{width:100%;padding:14px}.brand{font-size:22px}
+ .brand small{display:inline;margin-left:9px}.navtitle,.sidebottom{display:none}
+ .nav{display:flex;overflow:auto;margin-top:12px}.nav a{white-space:nowrap;padding:9px;font-size:10px}
+ .main{padding:14px 9px}.top-title{font-size:11px}.clock{display:none}
+ .connection{font-size:8px}.command-center{max-width:430px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto auto;grid-template-areas:"ag1 ag1" "ag6 ag2" "ag5 core" "ag4 ag3" "ag7 ag7";gap:9px;padding:12px 0 18px}
+ .network{opacity:.25}.core-wrap{width:190px;height:220px;grid-column:2;grid-row:3;justify-self:center}.core{width:148px;height:148px}
+ .logo{font-size:20px}.core-sub{font-size:7px}.core-status{font-size:7px}
+ .wave-ring{width:148px;height:148px;margin:-74px 0 0 -74px}
+ #visualizer{width:148px;height:148px}
+ .agent{width:100%;padding:9px 7px;min-height:78px}.agent-name{font-size:8px;letter-spacing:.2px}
+ .agent-desc{font-size:8px;line-height:1.35}.agent-state{font-size:7px}
+ .bottom-grid{grid-template-columns:1fr}.voice-panel{padding:13px 8px}.command-form input{font-size:11px}
+}
+
+/* ALVES LIVE SOURCING PANEL */
+.sourcing-panel{margin:18px 0 16px;padding:18px;border:1px solid rgba(0,190,255,.32);border-radius:9px;background:linear-gradient(145deg,rgba(5,22,43,.94),rgba(3,12,27,.96));box-shadow:0 0 25px rgba(0,120,255,.08)}
+.sourcing-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.sourcing-title{font:600 11px Orbitron;letter-spacing:1.5px;color:#d9f7ff}
+.sourcing-status{font-size:9px;color:#8fc8e8;letter-spacing:.8px}
+.sourcing-search{display:flex;gap:8px}
+.sourcing-search input,.candidate-grid input,.candidate-grid select{width:100%;min-width:0;padding:11px 12px;border:1px solid rgba(0,160,255,.3);border-radius:5px;background:rgba(2,10,24,.9);color:#e8f8ff;outline:none;font:11px Inter}
+.sourcing-search input:focus,.candidate-grid input:focus,.candidate-grid select:focus{border-color:var(--cyan)}
+.sourcing-results{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:13px}
+.sourcing-link{display:block;padding:11px 9px;border:1px solid rgba(0,160,255,.22);border-radius:6px;background:rgba(0,105,180,.08);color:#bcefff;text-align:center;text-decoration:none;font-size:10px;transition:.2s}
+.sourcing-link:hover{border-color:var(--cyan);background:rgba(0,150,255,.16);box-shadow:0 0 14px rgba(0,190,255,.12)}
+.sourcing-note{font-size:9px;line-height:1.6;color:#7898b8;margin-top:11px}
+.candidate-toggle{margin-top:15px;padding-top:14px;border-top:1px solid rgba(0,145,255,.16)}
+.candidate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:11px}
+.candidate-grid label{display:block;color:#7898b8;font-size:9px}
+.candidate-grid input,.candidate-grid select{display:block;margin-top:5px}
+.candidate-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.candidate-list{display:grid;gap:7px;margin-top:12px}
+.candidate-item{padding:10px;border:1px solid rgba(0,153,255,.16);border-radius:6px;background:rgba(0,105,180,.06);font-size:10px;color:#a9c4df;line-height:1.6;overflow-wrap:anywhere}
+.candidate-item b{color:#e0f7ff}
+.sourcing-empty{font-size:10px;color:#718eae;margin-top:12px}
+@media(max-width:650px){.sourcing-search{flex-direction:column}.sourcing-results{grid-template-columns:repeat(2,minmax(0,1fr))}.candidate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sourcing-head{align-items:flex-start;flex-direction:column}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">ALVES<small>PERSONAL AI SYSTEM</small></div>
+ <div class="navtitle">COMMAND INTERFACE</div>
+ <nav class="nav">
+  <a class="active" href="#home">⌘ Ana Merkez</a>
+  <a href="#agents">◈ Ajan Ağı</a>
+  <a href="#activity">▤ İşlemler</a>
+  <a href="#reports">▥ Raporlar</a>
+  <a href="#sourcing">◇ Tedarik Motoru</a>
+ </nav>
+ <div class="sidebottom">ALVES INTELLIGENCE<br>COMMAND SYSTEM / V4.0<br>LIVING CORE INTERFACE</div>
+</aside>
+
+<main class="main" id="home">
+<header class="topbar">
+ <div><div class="eyebrow">ALVES / ARTIFICIAL INTELLIGENCE</div><div class="top-title">PERSONAL COMMAND CENTER</div></div>
+ <div class="topright"><div class="clock" id="clock"></div><div class="connection">SUNUCU: BAĞLANIYOR</div></div>
+</header>
+
+<div class="stage">
+<div class="welcome"><h1>NEURAL COMMAND NETWORK</h1><p>YOUR PERSONAL INTELLIGENCE SYSTEM</p></div>
+
+<section class="command-center" id="agents">
+<svg class="network" viewBox="0 0 1000 490" preserveAspectRatio="none">
+ <line x1="500" y1="245" x2="500" y2="42"/><line x1="500" y1="245" x2="850" y2="130"/>
+ <line x1="500" y1="245" x2="850" y2="390"/><line x1="500" y1="245" x2="500" y2="465"/>
+ <line x1="500" y1="245" x2="150" y2="390"/><line x1="500" y1="245" x2="150" y2="130"/>
+ <line x1="500" y1="245" x2="500" y2="405"/>
+ <circle cx="500" cy="42" r="3"/><circle cx="850" cy="130" r="3"/>
+ <circle cx="850" cy="390" r="3"/><circle cx="500" cy="465" r="3"/>
+ <circle cx="150" cy="390" r="3"/><circle cx="150" cy="130" r="3"/>
+</svg>
+
+<div class="core-wrap" id="coreWrap">
+ <div class="core-glow"></div>
+ <div class="core">
+  <div class="ring"></div><div class="orbit"></div>
+  <div class="wave-ring"></div><div class="wave-ring"></div><div class="wave-ring"></div>
+  <canvas id="visualizer" width="580" height="580"></canvas>
+  <div class="core-inner">
+   <div class="logo">ALVES</div><div class="core-sub">AI CORE</div>
+   <div class="core-status" id="coreStatus">CONNECTING</div>
+  </div>
+ </div>
+</div>
+
+<div class="agent ag1"><div class="agent-name">01 / RESEARCH</div><div class="agent-desc">Ürün ve pazar araştırması</div><div class="agent-state">BEKLEMEDE</div></div>
+<div class="agent ag2"><div class="agent-name">02 / SOURCING</div><div class="agent-desc">Tedarikçi ve maliyet</div><div class="agent-state">BEKLEMEDE</div></div>
+<div class="agent ag3"><div class="agent-name">03 / FINANCE</div><div class="agent-desc">Finans ve risk analizi</div><div class="agent-state">BEKLEMEDE</div></div>
+<div class="agent ag4"><div class="agent-name">04 / MARKETING</div><div class="agent-desc">İçerik ve pazarlama</div><div class="agent-state">BEKLEMEDE</div></div>
+<div class="agent ag5"><div class="agent-name">05 / ORDERS</div><div class="agent-desc">Sipariş ve operasyon</div><div class="agent-state">BEKLEMEDE</div></div>
+<div class="agent ag6"><div class="agent-name">06 / PRODUCT</div><div class="agent-desc">Ürün ve kârlılık</div><div class="agent-state">BEKLEMEDE</div></div>
+<div class="agent ag7"><div class="agent-name">07 / REPORT</div><div class="agent-desc">Sonuç ve performans</div><div class="agent-state">BEKLEMEDE</div></div>
+</section>
+
+<section class="voice-panel">
+ <div class="voice-message" id="voiceMessage">BURADAYIM. KOMUTUNU BEKLİYORUM.</div>
+ <div class="voice-sub" id="voiceSub">ALVES sesli arayüzü hazırlanıyor.</div>
+ <div class="voice-actions">
+  <button class="btn primary" id="wakeBtn" type="button">✦ ALVES'İ UYANDIR</button>
+  <button class="btn" id="listenBtn" type="button">🎙 MİKROFONU AÇ</button>
+  <button class="btn" id="stopBtn" type="button">SESSİZ MOD</button>
+ </div>
+</section>
+
+<form class="command-form" id="commandForm">
+ <input id="commandInput" placeholder="ALVES'e bir komut yaz..." autocomplete="off">
+ <button class="btn primary" type="submit">GÖNDER ➜</button>
+</form>
+
+<section class="sourcing-panel" id="sourcing">
+  <div class="sourcing-head">
+    <div class="sourcing-title">ALVES / LIVE SOURCING ENGINE</div>
+    <div class="sourcing-status" id="sourcingStatus">MODÜL DURUMU KONTROL EDİLİYOR</div>
+  </div>
+  <div class="sourcing-search">
+    <input id="sourcingQuery" type="text" placeholder="Tedarikçi aramak istediğin ürünü yaz..." autocomplete="off">
+    <button class="btn primary" id="sourcingSearchBtn" type="button">KAYNAKLARI ARA</button>
+  </div>
+  <div class="sourcing-results" id="sourcingResults"></div>
+  <div class="sourcing-note" id="sourcingNote">Arama, Alibaba, AliExpress, 1688, Google ve Türkiye toptancı arama bağlantıları oluşturur. Bu sürüm henüz sitelerden otomatik fiyat veya stok çekmez.</div>
+
+  <div class="candidate-toggle">
+    <div class="panel-head">
+      <div class="panel-title">TEDARİKÇİ ADAYI KAYDET</div>
+      <div class="panel-tag">MANUEL TEKLİF KAYDI</div>
+    </div>
+    <div class="candidate-grid">
+      <label>Ürün adı<input id="candidateProduct" placeholder="Ürün adı"></label>
+      <label>Tedarikçi adı<input id="candidateSupplier" placeholder="Firma / mağaza"></label>
+      <label>Kaynak
+        <select id="candidateSource">
+          <option value="Alibaba">Alibaba</option><option value="AliExpress">AliExpress</option>
+          <option value="1688">1688</option><option value="Türkiye">Türkiye</option><option value="Diğer">Diğer</option>
+        </select>
+      </label>
+      <label>Ürün bağlantısı<input id="candidateUrl" type="url" placeholder="https://..."></label>
+      <label>Para birimi
+        <select id="candidateCurrency"><option>USD</option><option>TRY</option><option>EUR</option><option>CNY</option></select>
+      </label>
+      <label>Birim fiyat<input id="candidatePrice" type="number" min="0" step="0.01" placeholder="Örn. 2.50"></label>
+      <label>Minimum sipariş (MOQ)<input id="candidateMoq" type="number" min="1" step="1" value="1"></label>
+      <label>Stok durumu<input id="candidateStock" placeholder="Örn. 500 adet"></label>
+      <label>Teslimat (gün)<input id="candidateDelivery" type="number" min="0" step="1" placeholder="Örn. 12"></label>
+    </div>
+    <div class="candidate-actions">
+      <button class="btn primary" id="candidateSaveBtn" type="button">ADAYI KAYDET</button>
+      <button class="btn" id="candidateRefreshBtn" type="button">KAYITLARI YENİLE</button>
+    </div>
+    <div class="candidate-list" id="candidateList"><div class="sourcing-empty">Kayıtlı tedarikçi adayları yükleniyor...</div></div>
+
+<div class="candidate-toggle" id="supplierCompare">
+  <div class="panel-head">
+    <div class="panel-title">SUPPLIER INTELLIGENCE</div>
+    <div class="panel-tag">TEDARİKÇİ KARŞILAŞTIRMA</div>
+  </div>
+
+  <div class="sourcing-search">
+    <input
+      id="compareProductName"
+      type="text"
+      value="kişiye özel evcil hayvan tasması"
+      placeholder="Karşılaştırılacak ürünün adı..."
+    >
+    <button
+      class="btn primary"
+      id="compareSupplierBtn"
+      type="button"
+    >
+      TEDARİKÇİLERİ KARŞILAŞTIR
+    </button>
+  </div>
+
+  <div id="supplierCompareStatus" class="sourcing-note">
+    Karşılaştırma için ürün adını gir.
+  </div>
+
+  <div id="supplierCompareResults" class="candidate-list"></div>
+</div>
+  </div>
+</section>
+
+<section class="bottom-grid" id="activity">
+ <div class="panel"><div class="panel-head"><div class="panel-title">SYSTEM ACTIVITY</div><div class="panel-tag">İŞLEM KAYITLARI</div></div>
+  <div id="logs">
+   <div class="logline"><span class="logtime">CORE</span><span>ALVES arayüzü başlatıldı.</span></div>
+   <div class="logline"><span class="logtime">VOICE</span><span>Sesli arayüz kullanıcı etkileşimini bekliyor.</span></div>
+   <div class="logline"><span class="logtime">AGENTS</span><span>7 ajan tanımlandı; sunucu bağlantısı kontrol ediliyor.</span></div>
+  </div>
+ </div>
+ <div class="panel" id="reports"><div class="panel-head"><div class="panel-title">SYSTEM OVERVIEW</div><div class="panel-tag">DURUM</div></div>
+  <div class="metrics">
+   <div class="metric"><b>07</b><span>TANIMLI AJAN</span></div>
+   <div class="metric"><b id="taskCount">00</b><span>BU OTURUMDAKİ KOMUT</span></div>
+   <div class="metric"><b id="workingCount">00</b><span>ÇALIŞAN GÖREV</span></div>
+   <div class="metric"><b id="lastReport">--</b><span>SON RAPOR</span></div>
+  </div>
+ </div>
+</section>
+</div>
+<div class="footer">ALVES AI • PERSONAL INTELLIGENCE • LIVING CORE</div>
+</main>
+</div>
+
+<script>
+  /* =====================================================
+   ALVES AI - CORE INTERFACE
+===================================================== */
+
+const $ = id => document.getElementById(id);
+
+let commandCounter = 0;
+let voiceEnabled = true;
+let recognition = null;
+let listening = false;
+let selectedTurkishVoice = null;
+
+function addLog(type, message) {
+  const logs = $("logs");
+  if (!logs) return;
+
+  const line = document.createElement("div");
+  line.className = "logline";
+
+  const time = document.createElement("span");
+  time.className = "logtime";
+  time.textContent = type;
+
+  const content = document.createElement("span");
+  content.textContent = message;
+
+  line.appendChild(time);
+  line.appendChild(content);
+  logs.prepend(line);
+
+  while (logs.children.length > 12) {
+    logs.removeChild(logs.lastChild);
+  }
+}
+
+function setCoreStatus(status) {
+  $("coreStatus").textContent = status;
+}
+
+function setVoiceMessage(message, sub) {
+  $("voiceMessage").textContent = message || "";
+  $("voiceSub").textContent = sub || "";
+}
+
+function updateClock() {
+  const now = new Date();
+  $("clock").textContent = now.toLocaleTimeString("tr-TR");
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+/* =====================================================
+   GOOGLE APPS SCRIPT CONNECTION
+===================================================== */
+
+function callAlvesServer(action, payload) {
+  return new Promise((resolve, reject) => {
+    if (typeof google === "undefined" ||
+        !google.script ||
+        !google.script.run) {
+      reject(new Error("Google Apps Script bağlantısı bulunamadı."));
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(resolve)
+      .withFailureHandler(error => {
+        reject(new Error(error.message || String(error)));
+      })
+      .alvesHubApiV2(action, payload || {});
+  });
+}
+
+function callAlvesChat(message) {
+  return new Promise((resolve, reject) => {
+    if (typeof google === "undefined" ||
+        !google.script ||
+        !google.script.run) {
+      reject(new Error("Google Apps Script bağlantısı bulunamadı."));
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(resolve)
+      .withFailureHandler(error => {
+        reject(new Error(error.message || String(error)));
+      })
+      .alvesChatV1(message);
+  });
+}
+
+/* =====================================================
+   VOICE SYSTEM
+===================================================== */
+
+function chooseTurkishFemaleVoice() {
+  if (!("speechSynthesis" in window)) return null;
+
+  const voices = window.speechSynthesis.getVoices();
+
+  const turkish = voices.filter(v =>
+    v.lang && v.lang.toLowerCase().startsWith("tr")
+  );
+
+  if (!turkish.length) return null;
+
+  const femaleHints = [
+    "female",
+    "woman",
+    "kadın",
+    "zira",
+    "filiz",
+    "seda",
+    "yelda"
+  ];
+
+  return turkish.find(v =>
+    femaleHints.some(h =>
+      v.name.toLowerCase().includes(h)
+    )
+  ) || turkish[0];
+}
+
+if ("speechSynthesis" in window) {
+  selectedTurkishVoice = chooseTurkishFemaleVoice();
+
+  window.speechSynthesis.onvoiceschanged = () => {
+    selectedTurkishVoice = chooseTurkishFemaleVoice();
+  };
+}
+
+function speak(message) {
+  if (!voiceEnabled || !("speechSynthesis" in window)) return;
+
+  const text = String(message || "").trim();
+  if (!text) return;
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "tr-TR";
+  speech.rate = 0.94;
+  speech.pitch = 1.08;
+  speech.volume = 1;
+
+  selectedTurkishVoice = chooseTurkishFemaleVoice();
+
+  if (selectedTurkishVoice) {
+    speech.voice = selectedTurkishVoice;
+  }
+
+  speech.onstart = () => {
+    $("coreWrap").classList.add("talking");
+  };
+
+  speech.onend = () => {
+    $("coreWrap").classList.remove("talking");
+  };
+
+  speech.onerror = () => {
+    $("coreWrap").classList.remove("talking");
+  };
+
+  window.speechSynthesis.speak(speech);
+}
+
+function stopSpeaking() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  $("coreWrap").classList.remove("talking");
+}
+
+$("wakeBtn").addEventListener("click", () => {
+  voiceEnabled = true;
+  setCoreStatus("ONLINE");
+  setVoiceMessage(
+    "ALVES SİSTEMİ AKTİF.",
+    "Seni dinliyorum. Nasıl yardımcı olabilirim?"
+  );
+
+  speak("Merhaba. ALVES sistemi aktif. Seni dinliyorum.");
+  addLog("CORE", "ALVES sesli asistanı uyandırıldı.");
+});
+
+$("stopBtn").addEventListener("click", () => {
+  voiceEnabled = false;
+  stopSpeaking();
+
+  setVoiceMessage(
+    "SESSİZ MOD AKTİF.",
+    "Sesli yanıtlar kapatıldı."
+  );
+
+  addLog("VOICE", "Sesli yanıtlar kapatıldı.");
+});
+
+/* =====================================================
+   MICROPHONE / SPEECH RECOGNITION
+===================================================== */
+
+const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.lang = "tr-TR";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = () => {
+    listening = true;
+    $("coreWrap").classList.add("listening");
+
+    setVoiceMessage(
+      "SENİ DİNLİYORUM...",
+      "Konuşabilirsin."
+    );
+  };
+
+  recognition.onresult = event => {
+    const transcript =
+      event.results[event.results.length - 1][0].transcript;
+
+    $("commandInput").value = transcript;
+    handleAlvesCommand(transcript);
+  };
+
+  recognition.onerror = event => {
+    addLog("VOICE", "Mikrofon hatası: " + event.error);
+
+    setVoiceMessage(
+      "MİKROFON HATASI",
+      "Tarayıcı mikrofon iznini kontrol et."
+    );
+  };
+
+  recognition.onend = () => {
+    listening = false;
+    $("coreWrap").classList.remove("listening");
+  };
+}
+
+$("listenBtn").addEventListener("click", () => {
+  if (!recognition) {
+    setVoiceMessage(
+      "SES TANIMA DESTEKLENMİYOR",
+      "Chrome üzerinden tekrar dene."
+    );
+    return;
+  }
+
+  if (listening) {
+    recognition.stop();
+    return;
+  }
+
+  try {
+    recognition.start();
+  } catch (error) {
+    addLog("VOICE", error.message);
+  }
+});
+
+/* =====================================================
+   CHAT COMMAND SYSTEM
+===================================================== */
+
+$("commandForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const message = $("commandInput").value.trim();
+
+  if (!message) return;
+
+  $("commandInput").value = "";
+  handleAlvesCommand(message);
+});
+
+async function handleAlvesCommand(message) {
+  commandCounter++;
+
+  $("taskCount").textContent =
+    String(commandCounter).padStart(2, "0");
+
+  setCoreStatus("THINKING");
+  $("coreWrap").classList.add("working");
+
+  setVoiceMessage(
+    "KOMUT ALINDI.",
+    "ALVES isteğini işliyor..."
+  );
+
+  addLog("USER", message);
+
+  try {
+    const result = await callAlvesChat(message);
+
+    $("coreWrap").classList.remove("working");
+
+    let answer = "";
+
+    if (typeof result === "string") {
+      answer = result;
+    } else if (result && result.answer) {
+      answer = result.answer;
+    } else if (result && result.message) {
+      answer = result.message;
+    } else {
+      answer = JSON.stringify(result);
+    }
+
+    setCoreStatus("ONLINE");
+
+    setVoiceMessage(
+      "ALVES YANIT VERİYOR.",
+      answer
+    );
+
+    addLog("ALVES", answer);
+
+    if (voiceEnabled) {
+      speak(answer);
+    }
+
+  } catch (error) {
+    $("coreWrap").classList.remove("working");
+    setCoreStatus("CONNECTION ERROR");
+
+    setVoiceMessage(
+      "BAĞLANTI HATASI",
+      error.message
+    );
+
+    addLog("ERROR", error.message);
+  }
+}
+
+/* =====================================================
+   AGENT STATUS
+===================================================== */
+
+async function checkAlvesStatus() {
+  try {
+    const result = await callAlvesServer(
+      "agentCoreStatus",
+      {}
+    );
+
+    if (result && result.ok) {
+      setCoreStatus("ONLINE");
+
+      document.querySelector(".connection").textContent =
+        "SUNUCU: BAĞLI";
+
+      document.querySelector(".connection").style.color =
+        "#65e6a5";
+
+      addLog("SERVER", "ALVES sunucu bağlantısı başarılı.");
+    } else {
+      setCoreStatus("READY");
+    }
+
+  } catch (error) {
+    setCoreStatus("READY");
+
+    document.querySelector(".connection").textContent =
+      "SUNUCU: KONTROL BEKLİYOR";
+
+    addLog("SERVER", error.message);
+  }
+}
+
+/* =====================================================
+   VISUALIZER
+===================================================== */
+
+const canvas = $("visualizer");
+const ctx = canvas.getContext("2d");
+
+let visualTime = 0;
+let visualActive = false;
+
+function drawVisualizer() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const center = canvas.width / 2;
+  const radius = 92;
+
+  visualTime += 0.025;
+
+  const active =
+    $("coreWrap").classList.contains("talking") ||
+    $("coreWrap").classList.contains("listening");
+
+  visualActive = active;
+
+  ctx.save();
+  ctx.translate(center, center);
+
+  for (let i = 0; i < 64; i++) {
+    const angle = (Math.PI * 2 * i) / 64;
+
+    const wave =
+      Math.sin(visualTime * 2 + i * 0.35) *
+      (active ? 19 : 3);
+
+    const wave2 =
+      Math.cos(visualTime + i * 0.2) *
+      (active ? 9 : 2);
+
+    const length = Math.max(
+      2,
+      7 + wave + wave2
+    );
+
+    const x1 = Math.cos(angle) * radius;
+    const y1 = Math.sin(angle) * radius;
+
+    const x2 = Math.cos(angle) * (radius + length);
+    const y2 = Math.sin(angle) * (radius + length);
+
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+
+    ctx.strokeStyle =
+      active
+        ? "rgba(0,235,255,0.9)"
+        : "rgba(0,170,255,0.28)";
+
+    ctx.lineWidth = active ? 3 : 1.5;
+    ctx.stroke();
+  }
+
+  ctx.restore();
+
+  requestAnimationFrame(drawVisualizer);
+}
+
+drawVisualizer();
+
+/* =====================================================
+   INITIALIZATION
+===================================================== */
+
+window.addEventListener("load", () => {
+  checkAlvesStatus();
+
+  setCoreStatus("ONLINE");
+
+  setVoiceMessage(
+    "ALVES SİSTEMİ HAZIR.",
+    "Komutunu bekliyorum."
+  );
+
+  addLog("SYSTEM", "ALVES AI arayüzü hazır.");
+});
+/* =====================================================
+   ALVES LIVE SOURCING ENGINE V1
+   Backend connection
+===================================================== */
+
+function callLiveSourcing(action, payload) {
+  return new Promise((resolve, reject) => {
+    if (
+      typeof google === "undefined" ||
+      !google.script ||
+      !google.script.run
+    ) {
+      reject(new Error("Google Apps Script bağlantısı bulunamadı."));
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(resolve)
+      .withFailureHandler(error => {
+        reject(new Error(error.message || String(error)));
+      })
+      .alvesLiveSourcingEngineV1(action, payload || {});
+  });
+}
+
+/* =====================================================
+   SOURCING STATUS
+===================================================== */
+
+async function checkSourcingStatus() {
+  const status = $("sourcingStatus");
+
+  try {
+    const result = await callLiveSourcing("status", {});
+
+    if (result && result.ok) {
+      status.textContent = "● TEDARİK MOTORU AKTİF";
+      status.style.color = "#65e6a5";
+
+      addLog(
+        "SOURCING",
+        "ALVES Live Sourcing Engine bağlantısı başarılı."
+      );
+    } else {
+      throw new Error(
+        result && result.error
+          ? result.error
+          : "Tedarik motoru yanıt vermedi."
+      );
+    }
+  } catch (error) {
+    status.textContent = "● BAĞLANTI HATASI";
+    status.style.color = "#ff7777";
+
+    addLog("SOURCING ERROR", error.message);
+  }
+}
+
+/* =====================================================
+   SUPPLIER SEARCH
+===================================================== */
+
+$("sourcingSearchBtn").addEventListener("click", searchSuppliers);
+
+$("sourcingQuery").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    searchSuppliers();
+  }
+});
+
+async function searchSuppliers() {
+  const query = $("sourcingQuery").value.trim();
+
+  if (!query) {
+    $("sourcingNote").textContent =
+      "Lütfen önce aramak istediğin ürünün adını yaz.";
+
+    return;
+  }
+
+  const button = $("sourcingSearchBtn");
+  const results = $("sourcingResults");
+
+  button.disabled = true;
+  button.textContent = "ARANIYOR...";
+
+  results.innerHTML = "";
+
+  $("sourcingStatus").textContent =
+    "ÜRÜN ARAMA İŞLEMİ YÜRÜTÜLÜYOR";
+
+  try {
+    const response = await callLiveSourcing(
+      "search",
+      { query: query }
+    );
+
+    if (!response || !response.ok) {
+      throw new Error(
+        response && response.error
+          ? response.error
+          : "Arama işlemi başarısız."
+      );
+    }
+
+    results.innerHTML = "";
+
+    response.sources.forEach(source => {
+      const link = document.createElement("a");
+
+      link.className = "sourcing-link";
+      link.href = source.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = source.name + " ↗";
+
+      results.appendChild(link);
+    });
+
+    $("sourcingStatus").textContent =
+      "● ARAMA BAĞLANTILARI HAZIR";
+
+    $("sourcingStatus").style.color = "#65e6a5";
+
+    $("sourcingNote").textContent =
+      '"' + query + '" için ' +
+      response.sources.length +
+      " kaynak bağlantısı oluşturuldu. " +
+      "Fiyat ve stok bilgilerini kaynak sitelerinde kontrol etmelisin.";
+
+    addLog(
+      "SOURCING",
+      query + " için arama bağlantıları oluşturuldu."
+    );
+
+  } catch (error) {
+    $("sourcingStatus").textContent =
+      "● ARAMA HATASI";
+
+    $("sourcingStatus").style.color = "#ff7777";
+
+    $("sourcingNote").textContent = error.message;
+
+    addLog("SOURCING ERROR", error.message);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "KAYNAKLARI ARA";
+  }
+}
+
+/* =====================================================
+   SAVE SUPPLIER CANDIDATE
+===================================================== */
+
+$("candidateSaveBtn").addEventListener(
+  "click",
+  saveSupplierCandidate
+);
+
+async function saveSupplierCandidate() {
+  const button = $("candidateSaveBtn");
+
+  const payload = {
+    productName: $("candidateProduct").value.trim(),
+    supplierName: $("candidateSupplier").value.trim(),
+    source: $("candidateSource").value,
+    productUrl: $("candidateUrl").value.trim(),
+    currency: $("candidateCurrency").value,
+    unitPrice: Number($("candidatePrice").value),
+    moq: Number($("candidateMoq").value || 1),
+    stock: $("candidateStock").value.trim(),
+    deliveryDays: Number($("candidateDelivery").value || 0)
+  };
+
+  if (
+    !payload.productName ||
+    !payload.supplierName ||
+    !payload.productUrl ||
+    payload.unitPrice <= 0
+  ) {
+    $("sourcingNote").textContent =
+      "Ürün, tedarikçi, ürün bağlantısı ve geçerli birim fiyat zorunludur.";
+
+    return;
+  }
+
+  try {
+    button.disabled = true;
+    button.textContent = "KAYDEDİLİYOR...";
+
+    const result = await callLiveSourcing(
+      "saveCandidate",
+      payload
+    );
+
+    if (!result || !result.ok) {
+      throw new Error(
+        result && result.error
+          ? result.error
+          : "Kayıt işlemi başarısız."
+      );
+    }
+
+    $("sourcingNote").textContent =
+      "Tedarikçi adayı başarıyla kaydedildi. ID: " +
+      result.data.id;
+
+    addLog(
+      "SOURCING",
+      payload.supplierName + " tedarikçi adayı kaydedildi."
+    );
+
+    $("candidateProduct").value = "";
+    $("candidateSupplier").value = "";
+    $("candidateUrl").value = "";
+    $("candidatePrice").value = "";
+    $("candidateMoq").value = "1";
+    $("candidateStock").value = "";
+    $("candidateDelivery").value = "";
+
+    await refreshSupplierCandidates();
+
+  } catch (error) {
+    $("sourcingNote").textContent = error.message;
+
+    addLog("SOURCING ERROR", error.message);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "ADAYI KAYDET";
+  }
+}
+
+/* =====================================================
+   LIST SUPPLIER CANDIDATES
+===================================================== */
+
+$("candidateRefreshBtn").addEventListener(
+  "click",
+  refreshSupplierCandidates
+);
+
+async function refreshSupplierCandidates() {
+  const list = $("candidateList");
+
+  list.innerHTML =
+    '<div class="sourcing-empty">Kayıtlar yükleniyor...</div>';
+
+  try {
+    const result = await callLiveSourcing(
+      "listCandidates",
+      {}
+    );
+
+    if (!result || !result.ok) {
+      throw new Error(
+        result && result.error
+          ? result.error
+          : "Kayıtlar alınamadı."
+      );
+    }
+
+    const items =
+      result.data && result.data.items
+        ? result.data.items
+        : [];
+
+    list.innerHTML = "";
+
+    if (!items.length) {
+      list.innerHTML =
+        '<div class="sourcing-empty">Henüz kayıtlı tedarikçi adayı bulunmuyor.</div>';
+
+      return;
+    }
+
+    items.slice().reverse().forEach(item => {
+      const card = document.createElement("div");
+      card.className = "candidate-item";
+
+      const title = document.createElement("b");
+      title.textContent =
+        item.productName + " — " + item.supplierName;
+
+      const details = document.createElement("div");
+
+      details.textContent =
+        "Kaynak: " + (item.source || "Belirtilmedi") +
+        " | Fiyat: " + item.unitPrice + " " + item.currency +
+        " | MOQ: " + item.moq +
+        " | Stok: " + item.stock +
+        " | Teslimat: " + item.deliveryDays + " gün";
+
+      const verification = document.createElement("div");
+
+      verification.textContent =
+        "Kontrol: " + (item.verification || "Kontrol bekliyor");
+
+      const link = document.createElement("a");
+
+      link.href = item.productUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Ürün bağlantısını aç ↗";
+      link.style.color = "#00dfff";
+      link.style.fontSize = "10px";
+
+      card.appendChild(title);
+      card.appendChild(details);
+      card.appendChild(verification);
+      card.appendChild(link);
+
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    list.innerHTML = "";
+
+    const message = document.createElement("div");
+    message.className = "sourcing-empty";
+    message.textContent = error.message;
+
+    list.appendChild(message);
+
+    addLog("SOURCING ERROR", error.message);
+  }
+}
+
+/* =====================================================
+   INITIALIZE SOURCING MODULE
+===================================================== */
+
+window.addEventListener("load", () => {
+  checkSourcingStatus();
+  refreshSupplierCandidates();
+});
+
+/* =====================================================
+   END OF ALVES AI
+===================================================== */
+
+/* =====================================================
+   ALVES SUPPLIER INTELLIGENCE V1
+   Frontend connection
+===================================================== */
+
+document
+  .getElementById("compareSupplierBtn")
+  .addEventListener("click", compareAlvesSuppliers);
+
+async function compareAlvesSuppliers() {
+  const button = document.getElementById("compareSupplierBtn");
+  const productInput = document.getElementById("compareProductName");
+  const status = document.getElementById("supplierCompareStatus");
+  const results = document.getElementById("supplierCompareResults");
+
+  const productName = productInput.value.trim();
+
+  if (!productName) {
+    status.textContent = "Lütfen ürün adını gir.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "KARŞILAŞTIRILIYOR...";
+  status.textContent = "Tedarikçi teklifleri analiz ediliyor...";
+  results.textContent = "";
+
+  try {
+    if (
+      typeof google === "undefined" ||
+      !google.script ||
+      !google.script.run
+    ) {
+      throw new Error("Apps Script bağlantısı bulunamadı.");
+    }
+
+    google.script.run
+      .withSuccessHandler(function(response) {
+        button.disabled = false;
+        button.textContent = "TEDARİKÇİLERİ KARŞILAŞTIR";
+
+        if (!response || !response.ok) {
+          status.textContent =
+            response && response.error
+              ? response.error
+              : "Karşılaştırma başarısız.";
+          return;
+        }
+
+        status.textContent =
+          response.candidateCount +
+          " tedarikçi karşılaştırıldı. Kur tarihi: " +
+          response.exchangeRateDate;
+
+        results.textContent = "";
+
+        response.comparisons.forEach(function(item) {
+          const card = document.createElement("div");
+          card.className = "candidate-item";
+
+          const title = document.createElement("b");
+          title.textContent =
+            "#" + item.rank + " — " + item.supplierName;
+
+          const details = document.createElement("div");
+          details.textContent =
+            "Kaynak: " + item.source +
+            " | Birim: " + item.unitPriceTL + " TL" +
+            " | MOQ: " + item.moq +
+            " | Minimum sipariş: " + item.minimumOrderTL + " TL" +
+            " | Teslimat: " + item.deliveryDays + " gün";
+
+          const risk = document.createElement("div");
+          risk.textContent =
+            "Risk: " + item.riskLevel +
+            " | " + (item.risks.length
+              ? item.risks.join(", ")
+              : "Belirgin eksik bilgi yok");
+
+          const link = document.createElement("a");
+          link.href = item.productUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Ürün bağlantısını aç ↗";
+          link.style.color = "#00dfff";
+
+          card.appendChild(title);
+          card.appendChild(details);
+          card.appendChild(risk);
+
+          if (item.productUrl) {
+            card.appendChild(link);
+          }
+
+          results.appendChild(card);
+        });
+
+        const warning = document.createElement("div");
+        warning.className = "sourcing-note";
+        warning.textContent = response.warning;
+        results.appendChild(warning);
+
+        addLog(
+          "INTELLIGENCE",
+          productName + " için " +
+          response.candidateCount +
+          " tedarikçi karşılaştırıldı."
+        );
+      })
+      .withFailureHandler(function(error) {
+        button.disabled = false;
+        button.textContent = "TEDARİKÇİLERİ KARŞILAŞTIR";
+        status.textContent = error.message || String(error);
+      })
+      .alvesSupplierIntelligenceV1("compare", {
+        productName: productName
+      });
+
+  } catch (error) {
+    button.disabled = false;
+    button.textContent = "TEDARİKÇİLERİ KARŞILAŞTIR";
+    status.textContent = error.message;
+  }
+}
+</script>
+
+<style>
+#alves-profit-module {
+  margin: 24px 0;
+  padding: 24px;
+  border: 1px solid rgba(0,220,255,.22);
+  border-radius: 18px;
+  background: linear-gradient(145deg,#0b1728,#101e32);
+  color: #eaf7ff;
+  font-family: Inter,Arial,sans-serif;
+}
+#alves-profit-module * { box-sizing:border-box; }
+#alves-profit-module .profit-heading {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #00dfff;
+}
+#alves-profit-module .profit-subtitle {
+  color: #91a9bd;
+  font-size: 12px;
+  margin: 7px 0 20px;
+}
+#alves-profit-module .profit-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:13px;
+}
+#alves-profit-module label {
+  display:block;
+  color:#a9c1d5;
+  font-size:12px;
+  margin-bottom:7px;
+}
+#alves-profit-module input {
+  width:100%;
+  padding:12px;
+  color:#fff;
+  background:#071322;
+  border:1px solid #263e56;
+  border-radius:9px;
+  outline:none;
+}
+#alves-profit-module input:focus {
+  border-color:#00dfff;
+}
+#alves-profit-module .profit-field {
+  min-width:0;
+}
+#alves-profit-module .profit-note {
+  color:#829caf;
+  font-size:11px;
+  margin-top:5px;
+}
+#alves-profit-module button {
+  width:100%;
+  margin-top:18px;
+  padding:14px;
+  border:0;
+  border-radius:10px;
+  color:#00121d;
+  background:linear-gradient(90deg,#00dfff,#00a9d5);
+  font-weight:800;
+  cursor:pointer;
+}
+#alves-profit-module button:disabled {
+  opacity:.55;
+  cursor:wait;
+}
+#alves-profit-module .profit-results {
+  display:none;
+  margin-top:22px;
+  padding-top:20px;
+  border-top:1px solid #294057;
+}
+#alves-profit-module .profit-kpis {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:12px;
+}
+#alves-profit-module .profit-kpi {
+  padding:15px;
+  background:#071322;
+  border:1px solid #1e3a52;
+  border-radius:12px;
+}
+#alves-profit-module .profit-kpi small {
+  display:block;
+  color:#8da9bd;
+  margin-bottom:8px;
+}
+#alves-profit-module .profit-kpi strong {
+  font-size:21px;
+}
+#alves-profit-module .profit-breakdown {
+  margin-top:18px;
+  color:#c4d6e5;
+  font-size:13px;
+  line-height:2;
+}
+#alves-profit-module .profit-warning {
+  margin-top:15px;
+  padding:12px;
+  border-radius:9px;
+  background:rgba(255,180,60,.08);
+  color:#ffc978;
+  font-size:12px;
+  line-height:1.6;
+}
+#alves-profit-module .profit-status {
+  margin-top:12px;
+  color:#9bb3c6;
+  font-size:13px;
+}
+</style>
+
+<section id="alves-profit-module">
+  <div class="profit-heading">ALVES PROFIT INTELLIGENCE</div>
+  <div class="profit-subtitle">
+    AKILLI KÂR ANALİZİ · NET KÂR · MALİYET · BAŞABAŞ NOKTASI
+  </div>
+
+  <div class="profit-grid">
+    <div class="profit-field">
+      <label>Ürün birim maliyeti (TL)</label>
+      <input id="apiProductCost" type="number" min="0" step="0.01" value="126.67">
+    </div>
+
+    <div class="profit-field">
+      <label>Satış fiyatı (TL)</label>
+      <input id="apiSellingPrice" type="number" min="0" step="0.01" value="450">
+    </div>
+
+    <div class="profit-field">
+      <label>Ürün adedi</label>
+      <input id="apiQuantity" type="number" min="1" step="1" value="1">
+    </div>
+
+    <div class="profit-field">
+      <label>Kargo toplamı (TL)</label>
+      <input id="apiShipping" type="number" min="0" step="0.01" value="60">
+      <div class="profit-note">Siparişin toplam kargo maliyeti</div>
+    </div>
+
+    <div class="profit-field">
+      <label>Gümrük toplamı (TL)</label>
+      <input id="apiCustoms" type="number" min="0" step="0.01" value="0">
+    </div>
+
+    <div class="profit-field">
+      <label>Vergi toplamı (TL)</label>
+      <input id="apiTax" type="number" min="0" step="0.01" value="0">
+      <div class="profit-note">Doğrulanmış tutarı gir</div>
+    </div>
+
+    <div class="profit-field">
+      <label>Birim paketleme (TL)</label>
+      <input id="apiPackaging" type="number" min="0" step="0.01" value="18">
+    </div>
+
+    <div class="profit-field">
+      <label>Diğer sipariş giderleri (TL)</label>
+      <input id="apiOther" type="number" min="0" step="0.01" value="0">
+    </div>
+
+    <div class="profit-field">
+      <label>Pazaryeri komisyonu (%)</label>
+      <input id="apiMarketplaceRate" type="number" min="0" max="100" step="0.1" value="15">
+    </div>
+
+    <div class="profit-field">
+      <label>Ödeme komisyonu (%)</label>
+      <input id="apiPaymentRate" type="number" min="0" max="100" step="0.1" value="2">
+    </div>
+
+    <div class="profit-field">
+      <label>Birim reklam gideri (TL)</label>
+      <input id="apiAdvertising" type="number" min="0" step="0.01" value="30">
+    </div>
+
+    <div class="profit-field">
+      <label>Birim iade payı (TL)</label>
+      <input id="apiReturns" type="number" min="0" step="0.01" value="15">
+    </div>
+  </div>
+
+  <button id="apiCalculateBtn" type="button">
+    NET KÂRI HESAPLA
+  </button>
+
+  <div id="apiProfitStatus" class="profit-status">
+    Hesaplama için ürün bilgilerini gir.
+  </div>
+
+  <div id="apiProfitResults" class="profit-results">
+    <div class="profit-kpis">
+      <div class="profit-kpi">
+        <small>TOPLAM NET KÂR</small>
+        <strong id="apiNetProfit">-</strong>
+      </div>
+      <div class="profit-kpi">
+        <small>BİRİM NET KÂR</small>
+        <strong id="apiUnitProfit">-</strong>
+      </div>
+      <div class="profit-kpi">
+        <small>KÂR MARJI</small>
+        <strong id="apiProfitMargin">-</strong>
+      </div>
+      <div class="profit-kpi">
+        <small>BAŞABAŞ FİYATI</small>
+        <strong id="apiBreakEven">-</strong>
+      </div>
+    </div>
+
+    <div class="profit-breakdown" id="apiProfitBreakdown"></div>
+    <div class="profit-warning" id="apiProfitWarning"></div>
+  </div>
+</section>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+
+  const money = value =>
+    Number(value).toLocaleString("tr-TR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }) + " TL";
+
+  $("apiCalculateBtn").addEventListener("click", function () {
+    const button = this;
+    const status = $("apiProfitStatus");
+    const results = $("apiProfitResults");
+
+    const fields = {
+      productCost: "apiProductCost",
+      sellingPrice: "apiSellingPrice",
+      quantity: "apiQuantity",
+      shippingCost: "apiShipping",
+      customsCost: "apiCustoms",
+      taxCost: "apiTax",
+      packagingCost: "apiPackaging",
+      otherCost: "apiOther",
+      marketplaceRate: "apiMarketplaceRate",
+      paymentRate: "apiPaymentRate",
+      advertisingCost: "apiAdvertising",
+      returnReserve: "apiReturns"
+    };
+
+    const payload = {};
+
+    for (const key in fields) {
+      const value = $(fields[key]).value;
+
+      if (value.trim() === "") {
+        status.textContent = "Lütfen tüm alanları doldur.";
+        return;
+      }
+
+      payload[key] = Number(value);
+    }
+
+    if (
+      !Number.isInteger(payload.quantity) ||
+      payload.quantity < 1
+    ) {
+      status.textContent = "Ürün adedi en az 1 tam sayı olmalı.";
+      return;
+    }
+
+    if (
+      Object.values(payload).some(
+        value => !Number.isFinite(value) || value < 0
+      )
+    ) {
+      status.textContent = "Geçersiz veya negatif değer girdin.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "HESAPLANIYOR...";
+    status.textContent = "ALVES kâr motoru çalışıyor...";
+    results.style.display = "none";
+
+    if (
+      typeof google === "undefined" ||
+      !google.script ||
+      !google.script.run
+    ) {
+      button.disabled = false;
+      button.textContent = "NET KÂRI HESAPLA";
+      status.textContent = "Apps Script bağlantısı bulunamadı.";
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(function (response) {
+        button.disabled = false;
+        button.textContent = "NET KÂRI HESAPLA";
+
+        if (!response || !response.ok) {
+          status.textContent =
+            response && response.error
+              ? response.error
+              : "Hesaplama başarısız.";
+          return;
+        }
+
+        $("apiNetProfit").textContent = money(response.netProfit);
+        $("apiUnitProfit").textContent = money(response.unitNetProfit);
+        $("apiProfitMargin").textContent =
+          "%" + response.profitMargin.toFixed(2);
+        $("apiBreakEven").textContent =
+          money(response.breakEvenPrice);
+
+        $("apiNetProfit").style.color =
+          response.profitable ? "#00e6a0" : "#ff6878";
+
+        const c = response.costs;
+
+        $("apiProfitBreakdown").textContent =
+          "Ürün: " + money(c.product) +
+          " | Kargo: " + money(c.shipping) +
+          " | Gümrük: " + money(c.customs) +
+          " | Vergi: " + money(c.tax) +
+          " | Paketleme: " + money(c.packaging) +
+          " | Diğer: " + money(c.other) +
+          " | Pazaryeri: " + money(c.marketplaceFee) +
+          " | Ödeme: " + money(c.paymentFee) +
+          " | Reklam: " + money(c.advertising) +
+          " | İade payı: " + money(c.returnReserve) +
+          " | Toplam gider: " + money(c.total);
+
+        $("apiProfitWarning").textContent = response.warning;
+
+        results.style.display = "block";
+        status.textContent = response.profitable
+          ? "Hesaplama tamamlandı. Girilen değerlere göre ürün kârlı."
+          : "Dikkat: Girilen değerlere göre ürün zarar ediyor.";
+
+        if (typeof addLog === "function") {
+          addLog(
+            "PROFIT INTELLIGENCE",
+            "Net kâr hesaplandı: " + money(response.netProfit)
+          );
+        }
+      })
+      .withFailureHandler(function (error) {
+        button.disabled = false;
+        button.textContent = "NET KÂRI HESAPLA";
+        status.textContent =
+          error && error.message ? error.message : String(error);
+      })
+      .alvesProfitIntelligenceV1("calculate", payload);
+  });
+})();
+</script>
+
+<style>
+#alves-product-v2 {
+  margin:24px 0;
+  padding:24px;
+  border:1px solid rgba(0,220,255,.22);
+  border-radius:18px;
+  background:linear-gradient(145deg,#0b1728,#101e32);
+  color:#eaf7ff;
+  font-family:Inter,Arial,sans-serif;
+}
+#alves-product-v2 * {box-sizing:border-box}
+#alves-product-v2 .pi-title {
+  color:#00dfff;
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+#alves-product-v2 .pi-subtitle {
+  color:#91a9bd;
+  font-size:12px;
+  margin:7px 0 20px;
+}
+#alves-product-v2 .pi-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:12px;
+}
+#alves-product-v2 label {
+  display:block;
+  color:#a9c1d5;
+  font-size:12px;
+  margin-bottom:7px;
+}
+#alves-product-v2 input {
+  width:100%;
+  padding:12px;
+  color:white;
+  background:#071322;
+  border:1px solid #263e56;
+  border-radius:9px;
+}
+#alves-product-v2 button {
+  width:100%;
+  padding:14px;
+  margin-top:18px;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(90deg,#00dfff,#00a9d5);
+  color:#00121d;
+  font-weight:800;
+  cursor:pointer;
+}
+#alves-product-v2 button:disabled {opacity:.55}
+#alves-product-v2 .pi-status {
+  margin-top:13px;
+  color:#9bb3c6;
+  font-size:13px;
+}
+#alves-product-v2 .pi-results {margin-top:20px}
+#alves-product-v2 .pi-card {
+  padding:16px;
+  margin-top:12px;
+  background:#071322;
+  border:1px solid #294057;
+  border-radius:12px;
+}
+#alves-product-v2 .pi-card h3 {
+  margin:0 0 12px;
+  color:#00dfff;
+  font-size:15px;
+}
+#alves-product-v2 .pi-stats {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
+  gap:10px;
+}
+#alves-product-v2 .pi-stat {
+  padding:12px;
+  border-radius:9px;
+  background:#102239;
+}
+#alves-product-v2 .pi-stat small {
+  display:block;
+  color:#8da9bd;
+  margin-bottom:7px;
+  font-size:11px;
+}
+#alves-product-v2 .pi-stat strong {font-size:17px}
+#alves-product-v2 .pi-risk {
+  margin-top:12px;
+  color:#ffc978;
+  font-size:12px;
+  line-height:1.7;
+}
+#alves-product-v2 .pi-link {
+  display:inline-block;
+  margin-top:10px;
+  color:#00dfff;
+  font-size:13px;
+}
+#alves-product-v2 .pi-warning {
+  margin-top:14px;
+  padding:12px;
+  background:rgba(255,180,60,.08);
+  color:#ffc978;
+  border-radius:9px;
+  font-size:12px;
+  line-height:1.6;
+}
+</style>
+
+<section id="alves-product-v2">
+  <div class="pi-title">ALVES PRODUCT INTELLIGENCE</div>
+  <div class="pi-subtitle">
+    ÜRÜN ANALİZİ · TEDARİKÇİ SIRALAMASI · KÂRLILIK TAHMİNİ
+  </div>
+
+  <div class="pi-grid">
+    <div>
+      <label>Ürün adı</label>
+      <input id="piProductName"
+        value="kişiye özel evcil hayvan tasması">
+    </div>
+    <div>
+      <label>Birim satış fiyatı (TL)</label>
+      <input id="piSellingPrice" type="number"
+        min="0" step="0.01" value="450">
+    </div>
+    <div>
+      <label>Kargo toplamı (TL)</label>
+      <input id="piShipping" type="number"
+        min="0" step="0.01" value="60">
+    </div>
+    <div>
+      <label>Gümrük toplamı (TL)</label>
+      <input id="piCustoms" type="number"
+        min="0" step="0.01" value="0">
+    </div>
+    <div>
+      <label>Vergi toplamı (TL)</label>
+      <input id="piTax" type="number"
+        min="0" step="0.01" value="0">
+    </div>
+    <div>
+      <label>Birim paketleme (TL)</label>
+      <input id="piPackaging" type="number"
+        min="0" step="0.01" value="18">
+    </div>
+    <div>
+      <label>Diğer sipariş giderleri (TL)</label>
+      <input id="piOther" type="number"
+        min="0" step="0.01" value="0">
+    </div>
+    <div>
+      <label>Pazaryeri komisyonu (%)</label>
+      <input id="piMarketplace" type="number"
+        min="0" max="100" step="0.1" value="15">
+    </div>
+    <div>
+      <label>Ödeme komisyonu (%)</label>
+      <input id="piPayment" type="number"
+        min="0" max="100" step="0.1" value="2">
+    </div>
+    <div>
+      <label>Birim reklam gideri (TL)</label>
+      <input id="piAdvertising" type="number"
+        min="0" step="0.01" value="30">
+    </div>
+    <div>
+      <label>Birim iade payı (TL)</label>
+      <input id="piReturns" type="number"
+        min="0" step="0.01" value="15">
+    </div>
+  </div>
+
+  <button id="piAnalyzeButton" type="button">
+    TEDARİKÇİLERİ VE KÂRLILIĞI ANALİZ ET
+  </button>
+
+  <div id="piStatus" class="pi-status">
+    Analiz için ürün bilgilerini gir.
+  </div>
+
+  <div id="piResults" class="pi-results"></div>
+</section>
+
+<script>
+(function () {
+  const get = id => document.getElementById(id);
+
+  const money = value =>
+    Number(value).toLocaleString("tr-TR", {
+      minimumFractionDigits:2,
+      maximumFractionDigits:2
+    }) + " TL";
+
+  function addText(parent, tag, className, content) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    element.textContent = content;
+    parent.appendChild(element);
+    return element;
+  }
+
+  get("piAnalyzeButton").addEventListener("click", function () {
+    const button = this;
+    const status = get("piStatus");
+    const results = get("piResults");
+
+    const fields = {
+      sellingPrice:"piSellingPrice",
+      shippingCost:"piShipping",
+      customsCost:"piCustoms",
+      taxCost:"piTax",
+      packagingCost:"piPackaging",
+      otherCost:"piOther",
+      marketplaceRate:"piMarketplace",
+      paymentRate:"piPayment",
+      advertisingCost:"piAdvertising",
+      returnReserve:"piReturns"
+    };
+
+    const productName = get("piProductName").value.trim();
+
+    if (!productName) {
+      status.textContent = "Ürün adını gir.";
+      return;
+    }
+
+    const payload = {productName:productName};
+
+    for (const key in fields) {
+      const raw = get(fields[key]).value;
+
+      if (raw.trim() === "") {
+        status.textContent = "Lütfen bütün maliyet alanlarını doldur.";
+        return;
+      }
+
+      payload[key] = Number(raw);
+    }
+
+    if (
+      Object.values(payload).some(value =>
+        typeof value === "number" &&
+        (!Number.isFinite(value) || value < 0)
+      )
+    ) {
+      status.textContent = "Geçersiz veya negatif değer girdin.";
+      return;
+    }
+
+    if (payload.sellingPrice <= 0) {
+      status.textContent = "Satış fiyatı sıfırdan büyük olmalı.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "ANALİZ EDİLİYOR...";
+    status.textContent = "Tedarikçiler ve kârlılık inceleniyor...";
+    results.textContent = "";
+
+    if (
+      typeof google === "undefined" ||
+      !google.script ||
+      !google.script.run
+    ) {
+      button.disabled = false;
+      button.textContent = "TEDARİKÇİLERİ VE KÂRLILIĞI ANALİZ ET";
+      status.textContent = "Apps Script bağlantısı bulunamadı.";
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(function (response) {
+        button.disabled = false;
+        button.textContent = "TEDARİKÇİLERİ VE KÂRLILIĞI ANALİZ ET";
+
+        if (!response || !response.ok) {
+          status.textContent =
+            response && response.error
+              ? response.error
+              : "Analiz başarısız.";
+          return;
+        }
+
+        status.textContent =
+          response.candidateCount +
+          " tedarikçi adayı analiz edildi. Kur tarihi: " +
+          response.exchangeRateDate;
+
+        response.results.forEach(function (item) {
+          const card = document.createElement("div");
+          card.className = "pi-card";
+
+          addText(
+            card,
+            "h3",
+            "",
+            "#" + item.rank + " — " + item.supplierName
+          );
+
+          addText(
+            card,
+            "div",
+            "",
+            item.source + " | " + item.productName
+          );
+
+          const stats = document.createElement("div");
+          stats.className = "pi-stats";
+
+          const statData = [
+            ["BİRİM MALİYET", money(item.unitCostTL)],
+            ["MİNİMUM ÜRÜN SİPARİŞİ", money(item.minimumProductOrderTL)],
+            ["TAHMİNİ NET KÂR", money(item.estimatedNetProfit)],
+            ["BİRİM NET KÂR", money(item.estimatedUnitProfit)],
+            ["KÂR MARJI", "%" + item.estimatedMargin.toFixed(2)],
+            ["BAŞABAŞ FİYATI", money(item.breakEvenPrice)],
+            ["MOQ", String(item.moq)],
+            ["TESLİMAT", item.deliveryDays > 0
+              ? item.deliveryDays + " gün"
+              : "Bilinmiyor"]
+          ];
+
+          statData.forEach(function (data) {
+            const stat = document.createElement("div");
+            stat.className = "pi-stat";
+            addText(stat, "small", "", data[0]);
+            addText(stat, "strong", "", data[1]);
+            stats.appendChild(stat);
+          });
+
+          card.appendChild(stats);
+
+          addText(
+            card,
+            "div",
+            "pi-risk",
+            "Risk: " + item.riskLevel +
+            " | " + item.risks.join(", ")
+          );
+
+          if (
+            item.productUrl &&
+            /^https?:\/\//i.test(item.productUrl)
+          ) {
+            const link = document.createElement("a");
+            link.className = "pi-link";
+            link.href = item.productUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Ürün bağlantısını aç ↗";
+            card.appendChild(link);
+          }
+
+          results.appendChild(card);
+        });
+
+        addText(
+          results,
+          "div",
+          "pi-warning",
+          response.warning +
+          " Satın alma bu modülde kapalıdır; hiçbir sipariş verilmez."
+        );
+
+        if (typeof addLog === "function") {
+          addLog(
+            "PRODUCT INTELLIGENCE",
+            productName + " için " +
+            response.candidateCount + " aday analiz edildi."
+          );
+        }
+      })
+      .withFailureHandler(function (error) {
+        button.disabled = false;
+        button.textContent = "TEDARİKÇİLERİ VE KÂRLILIĞI ANALİZ ET";
+        status.textContent =
+          error && error.message ? error.message : String(error);
+      })
+      .alvesProductIntelligenceV2("analyze", payload);
+  });
+})();
+</script>
+
+<style>
+#alves-discovery {
+  margin:24px 0;
+  padding:22px;
+  border:1px solid rgba(0,220,255,.3);
+  border-radius:14px;
+  background:linear-gradient(145deg,#07172b,#0b2038);
+  color:#eaf7ff;
+  font-family:Inter,Arial,sans-serif;
+  box-shadow:0 0 28px rgba(0,150,255,.08);
+}
+#alves-discovery * {box-sizing:border-box}
+#alves-discovery .ad-title {
+  color:#00dfff;
+  font:700 17px Orbitron,Arial;
+  letter-spacing:1px;
+}
+#alves-discovery .ad-sub {
+  color:#819db9;
+  font-size:10px;
+  margin:9px 0 20px;
+  line-height:1.7;
+}
+#alves-discovery label {
+  display:block;
+  color:#9bb8d1;
+  font-size:10px;
+  margin-bottom:7px;
+}
+#alves-discovery textarea,
+#alves-discovery input {
+  width:100%;
+  padding:12px;
+  background:#030e1d;
+  border:1px solid #234663;
+  border-radius:7px;
+  color:white;
+  font:12px Inter,Arial;
+  outline:none;
+}
+#alves-discovery textarea {
+  min-height:125px;
+  resize:vertical;
+  line-height:1.8;
+}
+#alves-discovery textarea:focus,
+#alves-discovery input:focus {
+  border-color:#00dfff;
+}
+#alves-discovery .ad-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:12px;
+  margin-top:14px;
+}
+#alves-discovery .ad-field {min-width:0}
+#alves-discovery .ad-button {
+  width:100%;
+  margin-top:17px;
+  padding:14px;
+  border:1px solid #00dfff;
+  border-radius:7px;
+  background:linear-gradient(90deg,#006cbd,#00a9d5);
+  color:white;
+  font-weight:800;
+  letter-spacing:1px;
+  cursor:pointer;
+}
+#alves-discovery .ad-button:disabled {
+  opacity:.5;
+  cursor:wait;
+}
+#alves-discovery .ad-status {
+  margin-top:14px;
+  color:#91b6d1;
+  font-size:11px;
+  line-height:1.7;
+}
+#alves-discovery .ad-results {
+  display:grid;
+  gap:13px;
+  margin-top:17px;
+}
+#alves-discovery .ad-card {
+  padding:15px;
+  border:1px solid rgba(0,190,255,.2);
+  border-radius:9px;
+  background:rgba(0,100,180,.08);
+}
+#alves-discovery .ad-card h3 {
+  margin:0 0 12px;
+  color:#00dfff;
+  font-size:13px;
+}
+#alves-discovery .ad-links {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
+  gap:7px;
+}
+#alves-discovery .ad-links a {
+  padding:10px;
+  border:1px solid #234663;
+  border-radius:6px;
+  color:#bcefff;
+  text-decoration:none;
+  font-size:10px;
+  text-align:center;
+}
+#alves-discovery .ad-links a:hover {
+  border-color:#00dfff;
+  background:rgba(0,190,255,.1);
+}
+#alves-discovery .ad-analysis {
+  margin-top:13px;
+  padding:12px;
+  border-radius:7px;
+  background:#061322;
+  color:#b5cce0;
+  font-size:11px;
+  line-height:1.9;
+}
+#alves-discovery .ad-warning {
+  margin-top:12px;
+  color:#ffc978;
+  font-size:10px;
+  line-height:1.7;
+}
+@media(max-width:600px) {
+  #alves-discovery {padding:15px}
+}
+</style>
+
+<section id="alves-discovery">
+  <div class="ad-title">ALVES / PRODUCT DISCOVERY</div>
+  <div class="ad-sub">
+    PRODUCT INTELLIGENCE · GLOBAL RESEARCH · OPPORTUNITY DISCOVERY
+    <br>
+    Ürün fikirlerini gir. ALVES araştırma kaynaklarını oluştursun
+    ve kayıtlı tedarikçi tekliflerini analiz etsin.
+  </div>
+
+  <label>ÜRÜN FİKİRLERİ — HER SATIRA BİR ÜRÜN</label>
+  <textarea id="adIdeas"
+    placeholder="Örn.&#10;Kişiye özel evcil hayvan tasması&#10;Minimalist masa düzenleyici&#10;Araç içi telefon tutucu"></textarea>
+
+  <div class="ad-grid">
+    <div class="ad-field">
+      <label>BİRİM SATIŞ FİYATI (TL)</label>
+      <input id="adSellingPrice" type="number"
+        min="0" step="0.01" placeholder="Örn. 450">
+    </div>
+    <div class="ad-field">
+      <label>KARGO (TL)</label>
+      <input id="adShipping" type="number"
+        min="0" step="0.01" value="60">
+    </div>
+    <div class="ad-field">
+      <label>GÜMRÜK (TL)</label>
+      <input id="adCustoms" type="number"
+        min="0" step="0.01" value="0">
+    </div>
+    <div class="ad-field">
+      <label>VERGİ (TL)</label>
+      <input id="adTax" type="number"
+        min="0" step="0.01" value="0">
+    </div>
+    <div class="ad-field">
+      <label>PAKETLEME (TL)</label>
+      <input id="adPackaging" type="number"
+        min="0" step="0.01" value="18">
+    </div>
+    <div class="ad-field">
+      <label>DİĞER GİDERLER (TL)</label>
+      <input id="adOther" type="number"
+        min="0" step="0.01" value="0">
+    </div>
+    <div class="ad-field">
+      <label>PAZARYERİ KOMİSYONU (%)</label>
+      <input id="adMarketplace" type="number"
+        min="0" max="100" step="0.1" value="15">
+    </div>
+    <div class="ad-field">
+      <label>ÖDEME KOMİSYONU (%)</label>
+      <input id="adPayment" type="number"
+        min="0" max="100" step="0.1" value="2">
+    </div>
+    <div class="ad-field">
+      <label>BİRİM REKLAM GİDERİ (TL)</label>
+      <input id="adAdvertising" type="number"
+        min="0" step="0.01" value="30">
+    </div>
+    <div class="ad-field">
+      <label>BİRİM İADE PAYI (TL)</label>
+      <input id="adReturns" type="number"
+        min="0" step="0.01" value="15">
+    </div>
+  </div>
+
+  <button class="ad-button" id="adDiscoverBtn" type="button">
+    ✦ ÜRÜN KEŞFİNİ BAŞLAT
+  </button>
+
+  <div class="ad-status" id="adStatus">
+    Sistem hazır. Ürün fikirlerini bekliyor.
+  </div>
+
+  <div class="ad-results" id="adResults"></div>
+</section>
+
+<script>
+(function () {
+  const get = id => document.getElementById(id);
+
+  const money = value =>
+    Number(value).toLocaleString("tr-TR", {
+      minimumFractionDigits:2,
+      maximumFractionDigits:2
+    }) + " TL";
+
+  function addText(parent, tag, className, value) {
+    const element = document.createElement(tag);
+    element.className = className || "";
+    element.textContent = value;
+    parent.appendChild(element);
+    return element;
+  }
+
+  get("adDiscoverBtn").addEventListener("click", function () {
+    const button = this;
+    const status = get("adStatus");
+    const results = get("adResults");
+
+    const ideas = get("adIdeas").value
+      .split(/\r?\n/)
+      .map(x => x.trim())
+      .filter((x, i, arr) => x && arr.indexOf(x) === i)
+      .slice(0, 10);
+
+    if (!ideas.length) {
+      status.textContent = "En az bir ürün fikri gir.";
+      return;
+    }
+
+    const fields = {
+      sellingPrice:"adSellingPrice",
+      shippingCost:"adShipping",
+      customsCost:"adCustoms",
+      taxCost:"adTax",
+      packagingCost:"adPackaging",
+      otherCost:"adOther",
+      marketplaceRate:"adMarketplace",
+      paymentRate:"adPayment",
+      advertisingCost:"adAdvertising",
+      returnReserve:"adReturns"
+    };
+
+    const payload = {ideas:ideas};
+
+    for (const key in fields) {
+      const raw = get(fields[key]).value.trim();
+
+      if (raw !== "") {
+        payload[key] = Number(raw);
+      } else {
+        payload[key] = 0;
+      }
+    }
+
+    if (Object.keys(fields).some(key =>
+      !Number.isFinite(payload[key]) || payload[key] < 0
+    )) {
+      status.textContent = "Geçersiz maliyet veya komisyon girdisi.";
+      return;
+    }
+
+    if (payload.marketplaceRate > 100 ||
+        payload.paymentRate > 100) {
+      status.textContent = "Komisyon oranı %100'ü geçemez.";
+      return;
+    }
+
+    if (payload.sellingPrice < 0) {
+      status.textContent = "Satış fiyatı geçersiz.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "ÜRÜNLER ARAŞTIRILIYOR...";
+    status.textContent = ideas.length +
+      " ürün fikri işleniyor. Lütfen bekle.";
+    results.textContent = "";
+
+    if (
+      typeof google === "undefined" ||
+      !google.script ||
+      !google.script.run
+    ) {
+      button.disabled = false;
+      button.textContent = "✦ ÜRÜN KEŞFİNİ BAŞLAT";
+      status.textContent = "Apps Script bağlantısı bulunamadı.";
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(function (response) {
+        button.disabled = false;
+        button.textContent = "✦ ÜRÜN KEŞFİNİ BAŞLAT";
+
+        if (!response || !response.ok) {
+          status.textContent =
+            response && response.error
+              ? response.error
+              : "Ürün keşfi başarısız.";
+          return;
+        }
+
+        status.textContent =
+          response.ideaCount + " ürün için araştırma kaynakları hazır.";
+
+        response.results.forEach(function (item) {
+          const card = document.createElement("div");
+          card.className = "ad-card";
+
+          addText(card, "h3", "", item.productName);
+
+          addText(
+            card,
+            "div",
+            "ad-status",
+            "ARAŞTIRMA DURUMU: " + item.researchStatus
+          );
+
+          const links = document.createElement("div");
+          links.className = "ad-links";
+
+          item.sources.forEach(function (source) {
+            const link = document.createElement("a");
+            link.href = source.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = source.name + " ↗";
+            links.appendChild(link);
+          });
+
+          card.appendChild(links);
+
+          if (item.supplierAnalysis &&
+              item.supplierAnalysis.ok) {
+            const analysis = item.supplierAnalysis;
+            const box = document.createElement("div");
+            box.className = "ad-analysis";
+
+            addText(
+              box,
+              "b",
+              "",
+              "TEDARİKÇİ VE KÂRLILIK ANALİZİ"
+            );
+
+            addText(
+              box,
+              "div",
+              "",
+              "Bulunan kayıtlı aday: " +
+              analysis.candidateCount
+            );
+
+            (analysis.results || []).forEach(function (candidate) {
+              addText(
+                box,
+                "div",
+                "",
+                "#" + candidate.rank + " " +
+                candidate.supplierName +
+                " | Birim maliyet: " +
+                money(candidate.unitCostTL) +
+                " | Birim net kâr: " +
+                money(candidate.estimatedUnitProfit) +
+                " | Marj: %" +
+                candidate.estimatedMargin.toFixed(2)
+              );
+            });
+
+            card.appendChild(box);
+
+          } else if (item.supplierAnalysisStatus ===
+                     "NO_SAVED_SUPPLIER_OFFERS") {
+            addText(
+              card,
+              "div",
+              "ad-warning",
+              "Bu ürün için kayıtlı tedarikçi teklifi bulunamadı. Önce tedarikçi adayı kaydet."
+            );
+          } else {
+            addText(
+              card,
+              "div",
+              "ad-warning",
+              "Satış fiyatı girilmediği için kârlılık analizi yapılmadı."
+            );
+          }
+
+          addText(
+            card,
+            "div",
+            "ad-warning",
+            "Canlı fiyat, stok ve talep verisi otomatik çekilmiyor. " +
+            "Araştırma bağlantılarını kontrol etmeden karar verme."
+          );
+
+          results.appendChild(card);
+        });
+
+        addText(
+          results,
+          "div",
+          "ad-warning",
+          response.warning +
+          " Otomatik satın alma kapalıdır."
+        );
+
+        if (typeof addLog === "function") {
+          addLog(
+            "PRODUCT DISCOVERY",
+            response.ideaCount + " ürün fikri araştırıldı."
+          );
+        }
+      })
+      .withFailureHandler(function (error) {
+        button.disabled = false;
+        button.textContent = "✦ ÜRÜN KEŞFİNİ BAŞLAT";
+        status.textContent =
+          error && error.message
+            ? error.message
+            : String(error);
+      })
+      .alvesProductDiscoveryV1("discover", payload);
+  });
+})();
+</script>
+</body>
+</html>
